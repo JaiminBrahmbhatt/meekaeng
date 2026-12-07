@@ -12,9 +12,15 @@ The project consists of individual HTML files for each page located in the root 
 
 ## Tech Stack
 
-- **HTML5**: Semantic markup for page structure.
-- **Tailwind CSS**: Utility-first CSS framework for styling.
-- **JavaScript**: Used for interactive elements (navigation, etc.).
+- **HTML5**: one hand-written file per page, no build step needed.
+- **CSS**: `assets/css/site.css` holds the whole design system (colour tokens for light and dark mode, type, components, motion).
+- **JavaScript**: `assets/js/site.js` handles the theme switch, menu, scroll effects, count-ups, project filters, case-study panel, before/after slider and the contact form (which opens a pre-filled email to Info@MeekaEng.com).
+- **Fonts**: Instrument Sans and Inter from Google Fonts.
+- **Images**: web-sized photos live in `assets/images/site/`; logos in `assets/images/logo/` (`meeka-logo.svg`, `meeka-logo-white.svg`, `meeka-mark.svg`).
+
+Light/dark mode follows the visitor's device setting and remembers their choice. All motion turns off for visitors who ask their device to reduce motion.
+
+To preview locally without installing anything: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 ## Getting Started
 
