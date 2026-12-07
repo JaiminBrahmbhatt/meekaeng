@@ -1,6 +1,6 @@
 # Meeka Engineering Website
 
-This is the official website codebase for Meeka Engineering. It is a multi-page static website built using HTML5 and Tailwind CSS.
+This is the official website codebase for Meeka Engineering. It is a multi-page static website built with plain HTML5, CSS and JavaScript, hosted on Vercel.
 
 ## Project Structure
 
@@ -12,7 +12,7 @@ The project consists of individual HTML files for each page located in the root 
 
 ## Tech Stack
 
-- **HTML5**: one hand-written file per page, no build step needed.
+- **HTML5**: one file per page, no build step needed.
 - **CSS**: `assets/css/site.css` holds the whole design system (colour tokens for light and dark mode, type, components, motion).
 - **JavaScript**: `assets/js/site.js` handles the theme switch, menu, scroll effects, count-ups, project filters, case-study panel, before/after slider and the contact form (which opens a pre-filled email to Info@MeekaEng.com).
 - **Fonts**: Instrument Sans and Inter from Google Fonts.
@@ -42,7 +42,7 @@ cd meekaeng
 ```
 
 
-3. Install dependencies:
+3. Install dependencies (only needed for the local dev server):
 ```bash
 npm install
 
@@ -52,14 +52,7 @@ npm install
 
 ### Development
 
-To start the Tailwind CSS build process (watching for changes):
-
-```bash
-npm run dev
-
-```
-
-*(Note: Check package.json for the exact script name if 'dev' does not work)*
+Run `npm run dev` for a local Vite server, or `npx serve` to preview with clean URLs (`/about` instead of `/about.html`).
 
 ## Deployment
 

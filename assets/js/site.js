@@ -7,6 +7,14 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
+  /* ---------- View transitions: a skipped transition is not an error ---------- */
+  function quiet(vt) {
+    if (!vt) return;
+    ["ready", "finished", "updateCallbackDone"].forEach(function (k) { if (vt[k] && vt[k].catch) vt[k].catch(function () {}); });
+  }
+  window.addEventListener("pageswap", function (e) { quiet(e.viewTransition); });
+  window.addEventListener("pagereveal", function (e) { quiet(e.viewTransition); });
+
   /* ---------- Theme: follows the device, remembers the visitor's choice ---------- */
   function setTheme(t, save) {
     root.setAttribute("data-theme", t);
@@ -19,7 +27,7 @@
   $$(".theme-btn").forEach(function (b) {
     b.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      if (document.startViewTransition && !reduce) document.startViewTransition(function () { setTheme(next, true); });
+      if (document.startViewTransition && !reduce) quiet(document.startViewTransition(function () { setTheme(next, true); }));
       else setTheme(next, true);
     });
   });
