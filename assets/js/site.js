@@ -198,35 +198,6 @@
     }
   }
 
-  /* ---------- Before / after slider ---------- */
-  var ba = $("#ba");
-  if (ba) {
-    var sets = JSON.parse(ba.getAttribute("data-sets"));
-    var range = $("input[type=range]", ba), cur = 0;
-    var paintBa = function () {
-      var s = sets[cur], k = range.value / 100, v = s.b + (s.a - s.b) * k;
-      $("[data-k=metric]", ba).textContent = s.metric;
-      $("[data-k=value]", ba).textContent = Math.round(v) + (s.pct ? "%" : "");
-      $("[data-k=unit]", ba).textContent = s.unit;
-      $("[data-k=before]", ba).textContent = s.before;
-      $("[data-k=after]", ba).textContent = s.after;
-      $(".bar span", ba).style.width = (v / s.max * 100) + "%";
-      $(".bar i", ba).style.left = (s.b / s.max * 100) + "%";
-      range.setAttribute("aria-valuetext", s.metric + ": " + Math.round(v) + " " + s.unit);
-    };
-    range.addEventListener("input", paintBa);
-    $$("[data-set]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        cur = +b.getAttribute("data-set");
-        $$("[data-set]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        range.value = 100; paintBa();
-      });
-    });
-    range.value = 100; paintBa();
-    if (!reduce && "IntersectionObserver" in window) { range.value = 0; paintBa(); }
-    onView(ba, function () { tween(1600, function (k) { range.value = Math.round(k * 100); paintBa(); }); });
-  }
-
   /* ---------- Contact form: live checks, then opens an email draft ---------- */
   var form = $("#contact-form");
   if (form) {
