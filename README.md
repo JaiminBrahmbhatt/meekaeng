@@ -20,7 +20,7 @@ The project consists of individual HTML files for each page located in the root 
 
 Light/dark mode follows the visitor's device setting and remembers their choice. All motion turns off for visitors who ask their device to reduce motion.
 
-To preview locally without installing anything: `python3 -m http.server` in this folder, then open http://localhost:8000.
+Page links use clean URLs (`/about`, not `/about.html`). Vercel serves them through `"cleanUrls": true` in `vercel.json`, and old `.html` addresses redirect to the clean ones. For a local preview, use a static server that supports clean URLs, such as `npx serve`.
 
 ## Getting Started
 
