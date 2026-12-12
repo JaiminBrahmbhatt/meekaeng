@@ -1,5 +1,9 @@
 /* Meeka Engineering — site styles (Field Report direction) */
 
+/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-var.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans-var.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* ---------- Tokens ---------- */
 :root {
   --bg: #F6F8FB;
@@ -127,10 +131,10 @@ html[data-theme="dark"] .btn-primary:hover { background: #3D4090; }
 .site-header.is-hidden { transform: translateY(-100%); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 16px; padding-bottom: 16px; }
 .brand { display: block; flex: none; }
-.brand img { height: 44px; width: auto; }
-.logo-dark { display: none !important; }
-html[data-theme="dark"] .logo-light { display: none !important; }
-html[data-theme="dark"] .logo-dark { display: block !important; }
+.logo { --h: 44px; display: flex; align-items: center; color: #3B3B3A; }
+.logo img { width: var(--h); height: var(--h); }
+.logo .wm { display: block; height: var(--h); width: calc(var(--h) * 370 / 176); background: currentColor; -webkit-mask: url("../images/logo/meeka-wordmark.svg") no-repeat center / contain; mask: url("../images/logo/meeka-wordmark.svg") no-repeat center / contain; }
+html[data-theme="dark"] .brand { color: #FFFFFF; }
 .nav { display: flex; align-items: center; gap: 8px 26px; font-size: 15px; font-weight: 500; }
 .nav > a, .nav .dd > a { color: var(--text); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav > a.btn { color: var(--btn-ink); padding: 0 18px; border-bottom: 0; }
@@ -156,7 +160,7 @@ html[data-theme="dark"] .theme-btn .i-moon { display: none; }
 .footer-grid { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; }
 .footer-grid > div { flex: 1 1 200px; line-height: 2; }
 .footer-grid strong { color: var(--accent); font-weight: 600; display: block; }
-.footer-grid img { height: 44px; width: auto; margin-bottom: 16px; }
+.foot-logo { color: #FFFFFF; margin-bottom: 16px; }
 .footer-base { border-top: 1px solid #3A3A3A; padding-top: 20px; padding-bottom: 20px; font-size: 13px; color: #9AA3AF; }
 html[data-theme="dark"] .footer-base { border-top-color: #262A4D; }
 
@@ -427,7 +431,7 @@ main { animation: pagein .6s ease-out both; }
   .hero-figure { height: 320px; flex-basis: 100%; }
   .hero-figure img { height: 400px; }
   .full-img img { height: 260px; }
-  .brand img { height: 36px; }
+  .brand { --h: 36px; }
   .grid-2 { grid-template-columns: 1fr; }
   .form { padding: 24px; }
   .feature .copy { padding: 28px; }
