@@ -172,7 +172,7 @@ html[data-theme="dark"] .footer-base { border-top-color: #262A4D; }
 .split > * { min-width: 0; }
 
 /* Hero */
-.hero { padding-top: 72px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end; }
+.hero { padding-top: 72px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
 .hero-copy { flex: 1.25 1 520px; min-width: 0; }
 .hero-figure { flex: 1 1 440px; min-width: 0; height: 560px; margin: 0; position: relative; overflow: hidden; border-radius: 4px; }
 .hero-figure .par { will-change: transform; transform: translateY(-60px); }
