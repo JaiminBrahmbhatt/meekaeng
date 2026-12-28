@@ -108,6 +108,16 @@
     onView(group, function () { tween(1800, paint); });
   });
 
+  /* ---------- Header sits clear over the home hero photo ---------- */
+  var heroFull = $(".hero-full");
+  if (header && heroFull && header.hasAttribute("data-over")) {
+    scrollFns.push(function (y) {
+      var over = y < heroFull.offsetHeight - header.offsetHeight - 10 && !(nav && nav.classList.contains("open"));
+      header.classList.toggle("is-over", over);
+    });
+    if (menuBtn) menuBtn.addEventListener("click", function () { onScroll(); });
+  }
+
   /* ---------- Hero parallax + live clock ---------- */
   var par = $(".hero-figure .par");
   if (par && !reduce) scrollFns.push(function (y) { if (y < 900) par.style.transform = "translateY(" + (Math.min(60, y * 0.12) - 60) + "px)"; });
